@@ -429,6 +429,66 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
         });
       })();
     </script>
+  <script src="free-games-storage.js"></script>
+  <script>
+    const geometryDashSaveId = 'geometry-dash';
+    const geometryDashSavedVariables = {
+      Stage: ['Your Best', 'Points', '☁ Cloud List', '☁ Cloud List 2', '☁ Cloud List 3'],
+      Player: ['Coins'],
+      menu: ['level']
+    };
+
+    function saveGeometryDashProgress() {
+      const previous = FreeGamesStorage.load(geometryDashSaveId) || {};
+      const saved = {};
+      for (const target of scaffolding.vm.runtime.targets) {
+        const targetName = target.getName();
+        const names = geometryDashSavedVariables[targetName];
+        if (!target.isOriginal || !names) continue;
+
+        const values = {};
+        for (const variable of Object.values(target.variables)) {
+          if (names.includes(variable.name)) {
+            const priorValue = previous[targetName]?.[variable.name];
+            values[variable.name] = typeof variable.value === 'number' && typeof priorValue === 'number'
+              ? Math.max(variable.value, priorValue)
+              : variable.value;
+          }
+        }
+        if (Object.keys(values).length) saved[targetName] = values;
+      }
+      FreeGamesStorage.save(geometryDashSaveId, saved);
+    }
+
+    function restoreGeometryDashProgress() {
+      const saved = FreeGamesStorage.load(geometryDashSaveId);
+      if (!saved) return;
+
+      for (const target of scaffolding.vm.runtime.targets) {
+        if (!target.isOriginal || !saved[target.getName()]) continue;
+        for (const variable of Object.values(target.variables)) {
+          const values = saved[target.getName()];
+          if (Object.hasOwn(values, variable.name)) {
+            const savedValue = values[variable.name];
+            variable.value = typeof variable.value === 'number' && typeof savedValue === 'number'
+              ? Math.max(variable.value, savedValue)
+              : savedValue;
+          }
+        }
+      }
+    }
+
+    scaffolding.vm.runtime.once('PROJECT_LOADED', () => {
+      restoreGeometryDashProgress();
+      saveGeometryDashProgress();
+      setInterval(() => {
+        restoreGeometryDashProgress();
+        saveGeometryDashProgress();
+      }, 1000);
+    });
+    window.addEventListener('pagehide', saveGeometryDashProgress);
+
+  </script>
   <script>
     const run = async () => {
       const projectData = await getProjectData();
