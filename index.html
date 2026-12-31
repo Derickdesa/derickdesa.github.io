@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Okay Arcade — Simple Free Games</title>
+    <title>Free Games — Simple Free Games</title>
     <meta name="description" content="Simple, fast, free online games. No signup, no downloads. Just play.">
     <style>
         * {
@@ -468,7 +468,7 @@
 <div class="header">
     <div class="container header-inner">
         <div class="logo">
-            <i class="fas fa-gamepad"></i> Okay Arcade
+            <i class="fas fa-gamepad"></i> Free Games
         </div>
         <div class="nav-buttons">
             <button class="btn-simple" id="randomGameBtn"><i class="fas fa-dice"></i> Random</button>
@@ -511,7 +511,7 @@
         <a href="#" id="termsLink">Terms</a>
         <a href="#" id="contactLink">Contact</a>
     </div>
-    <p style="margin-top: 18px;">© 2026 Okay Arcade — games belong to their respective creators</p>
+    <p style="margin-top: 18px;">© 2026 Free Games — games belong to their respective creators</p>
 </footer>
 
 <!-- Game modal -->
@@ -544,7 +544,7 @@
 <script>
     // ---------- SIMPLE GAME LIST (realistic embed examples) ----------
     const GAMES = [
-        { name: "Geometry Dash", embedUrl: "jogos/clgeometrydashscratch.html", imageUrl: "https://placehold.co", category: "Action" }
+        { name: "Geometry Dash", embedUrl: "jogos/clgeometrydashscratch.html", imageUrl: "jogos/geometry-dash-cover.png", category: "Action" }
     ];
 
     // LocalStorage: favorites (store game names)
@@ -740,7 +740,7 @@
     const privacyHtml = `<p>We do not collect personal data. Your favorites are stored locally in your browser. No tracking, no cookies (except essential local storage). Third-party games may have their own policies.</p><p>If you have questions, email: okay@agouridis.tech</p>`;
     const termsHtml = `<p>All games are property of their respective creators. Use this site for personal entertainment only. Do not attempt to reverse engineer or misuse the embed content. We are not liable for third-party game content.</p><p>By playing you agree to these simple terms.</p>`;
     const contactHtml = `<p>📧 <strong>Email:</strong> okay@agouridis.tech</p><p>💬 Suggestions or bug reports? We'd love to hear.</p><p>This is a personal project by Andreas Agouridis — simple free arcade for everyone.</p>`;
-    const aboutHtml = `<p><strong>Okay Arcade</strong> is a minimalist gaming hub. No accounts, no subscriptions. Just pure fun. Created in 2026 to bring instant browser games to anyone.</p><p>All featured games are playable via iframe embeds from trusted sources. We keep things fast and clean.</p><p>Made with ☕ and simplicity.</p>`;
+    const aboutHtml = `<p><strong>Free Games</strong> is a minimalist gaming hub. No accounts, no subscriptions. Just pure fun. Created in 2026 to bring instant browser games to anyone.</p><p>All featured games are playable via iframe embeds from trusted sources. We keep things fast and clean.</p><p>Made with ☕ and simplicity.</p>`;
 
     // ----- Event listeners -----
     function initEventListeners() {
@@ -815,7 +815,7 @@
         privacyLink.addEventListener('click', (e) => { e.preventDefault(); showInfoModal('Privacy Policy', privacyHtml); });
         termsLink.addEventListener('click', (e) => { e.preventDefault(); showInfoModal('Terms of Service', termsHtml); });
         contactLink.addEventListener('click', (e) => { e.preventDefault(); showInfoModal('Contact', contactHtml); });
-        showAboutBtn.addEventListener('click', () => { showInfoModal('About Okay Arcade', aboutHtml); });
+        showAboutBtn.addEventListener('click', () => { showInfoModal('About Free Games', aboutHtml); });
         closeInfoModal.addEventListener('click', closeInfoModalFunc);
         infoModal.addEventListener('click', (e) => { if (e.target === infoModal) closeInfoModalFunc(); });
     }
