@@ -13,4 +13,4 @@ FreeGamesStorage.save('my-game', { ...saved, level: 3 });
 
 Call `save` whenever the game state should persist. External games embedded from another origin cannot use this site's storage because browsers isolate iframe origins; those games need their own save support or a cooperating platform SDK.
 
-Geometry Dash stores its personal best and collected coins in this browser. Its Scratch cloud leaderboard is a separate online feature and remains unavailable in this static version.
+Geometry Dash stores its personal best, collected coins, and Scratch cloud-score data in this browser. Scores are local to the browser and are not shared through Scratch's online leaderboard.
