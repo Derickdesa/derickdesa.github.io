@@ -440,6 +440,41 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
     let geometryDashSaveReady = false;
 
+    const geometryDashCloudDevice = scaffolding.vm.runtime.ioDevices.cloud;
+
+    function saveGeometryDashCloudVariable(name, value) {
+      if (!geometryDashSavedVariables.Stage.includes(name)) return;
+
+      const saved = FreeGamesStorage.load(geometryDashSaveId) || {};
+      saved.Stage = { ...saved.Stage, [name]: value };
+      FreeGamesStorage.save(geometryDashSaveId, saved);
+    }
+
+    geometryDashCloudDevice.setProvider({
+      createVariable(name, value) {
+        geometryDashCloudDevice.updateCloudVariable({ name, value });
+        if (geometryDashSaveReady) saveGeometryDashCloudVariable(name, value);
+      },
+      updateVariable(name, value) {
+        geometryDashCloudDevice.updateCloudVariable({ name, value });
+        if (geometryDashSaveReady) saveGeometryDashCloudVariable(name, value);
+      },
+      renameVariable(oldName, newName) {
+        const saved = FreeGamesStorage.load(geometryDashSaveId) || {};
+        if (!saved.Stage || !Object.hasOwn(saved.Stage, oldName)) return;
+        saved.Stage[newName] = saved.Stage[oldName];
+        delete saved.Stage[oldName];
+        FreeGamesStorage.save(geometryDashSaveId, saved);
+      },
+      deleteVariable(name) {
+        const saved = FreeGamesStorage.load(geometryDashSaveId) || {};
+        if (!saved.Stage || !Object.hasOwn(saved.Stage, name)) return;
+        delete saved.Stage[name];
+        FreeGamesStorage.save(geometryDashSaveId, saved);
+      },
+      requestCloseConnection() {}
+    });
+
     function saveGeometryDashProgress() {
       if (!geometryDashSaveReady) return;
       const previous = FreeGamesStorage.load(geometryDashSaveId) || {};
