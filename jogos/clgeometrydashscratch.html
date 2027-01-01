@@ -485,13 +485,15 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     }
 
     scaffolding.vm.runtime.once('PROJECT_LOADED', () => {
+      let geometryDashRestoreScheduled = false;
       const restoreAfterStartup = () => {
-        if (geometryDashSaveReady) return;
+        if (geometryDashRestoreScheduled) return;
+        geometryDashRestoreScheduled = true;
         setTimeout(() => {
           restoreGeometryDashProgress();
           geometryDashSaveReady = true;
           saveGeometryDashProgress();
-        }, 1000);
+        }, 5000);
       };
       scaffolding.vm.runtime.on('PROJECT_START', restoreAfterStartup);
       scaffolding.vm.runtime.on('PROJECT_RUN_START', restoreAfterStartup);
