@@ -438,7 +438,10 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
       menu: ['level']
     };
 
+    let geometryDashSaveReady = false;
+
     function saveGeometryDashProgress() {
+      if (!geometryDashSaveReady) return;
       const previous = FreeGamesStorage.load(geometryDashSaveId) || {};
       const saved = {};
       for (const target of scaffolding.vm.runtime.targets) {
@@ -482,14 +485,20 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     }
 
     scaffolding.vm.runtime.once('PROJECT_LOADED', () => {
-      const syncGeometryDashProgress = () => {
-        restoreGeometryDashProgress();
-        saveGeometryDashProgress();
+      const restoreAfterStartup = () => {
+        if (geometryDashSaveReady) return;
+        setTimeout(() => {
+          restoreGeometryDashProgress();
+          geometryDashSaveReady = true;
+          saveGeometryDashProgress();
+        }, 1000);
       };
-      syncGeometryDashProgress();
-      scaffolding.vm.runtime.on('PROJECT_START', syncGeometryDashProgress);
-      scaffolding.vm.runtime.on('PROJECT_RUN_START', syncGeometryDashProgress);
-      setInterval(saveGeometryDashProgress, 250);
+      scaffolding.vm.runtime.on('PROJECT_START', restoreAfterStartup);
+      scaffolding.vm.runtime.on('PROJECT_RUN_START', restoreAfterStartup);
+      setInterval(() => {
+        if (!geometryDashSaveReady) return;
+        saveGeometryDashProgress();
+      }, 250);
     });
     window.addEventListener('pagehide', saveGeometryDashProgress);
 
